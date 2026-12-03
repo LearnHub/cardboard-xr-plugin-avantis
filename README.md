@@ -30,9 +30,21 @@ Unity renders each eye smaller than the screen shows it, and the plug-in enlarge
 it corrects for the lenses. Both are set in the Cardboard XR Plugin settings and baked into the
 build.
 
-- **Resolution scale.** The eye's size as a share of the screen's, on each axis: 58% in the
-  Balanced preset. The size is rounded to the nearest multiple of 16 pixels, so a CVR355128
-  (1832 x 1920 for each eye) renders 1056 x 1120.
+- **Resolution.** How large each eye is rendered, given in one of two ways (*Resolution Mode*).
+  The size is rounded to the nearest multiple of 16 pixels either way, and the native SDK logs
+  it when rendering starts ("each eye rendered at ...", tag `CardboardXRUnity`).
+  - **Target Eye Width**, the default from 1.36.8, is a width in pixels, the same on every
+    headset. The height follows the shape of the headset's screen, and a screen narrower than
+    the width is rendered at its own size. At 1056 a CVR355128 (1832 x 1920 for each eye) renders 1056 x 1104 and a CVR255
+    (1280 x 1440) renders 1056 x 1184, so both show much the same picture for much the same GPU
+    cost.
+  - **Share Of Screen** is a percentage of the headset's own screen on each axis: 58% in the
+    Balanced preset. A CVR355128 then renders 1056 x 1120 but a CVR255 only 736 x 832, about
+    half the pixels, although it has the GPU time for more. It was the only way before 1.36.8.
+
+  A project that upgrades to 1.36.8 moves to Target Eye Width at 1056, whatever share of the
+  screen it had chosen: a CVR355128 at the Balanced preset is all but unchanged, and a CVR255
+  renders about twice the pixels. Choose Share Of Screen to keep the old sizes.
 - **Sharpening.** How strongly the picture is sharpened as it is enlarged: 0 turns it off and
   0.25 is the default. Each pixel is sharpened against its four neighbours, less where the
   contrast is already high, so that text gains no bright or dark fringe. The picture is the same
