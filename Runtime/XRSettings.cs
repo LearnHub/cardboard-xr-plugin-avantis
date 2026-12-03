@@ -10,25 +10,19 @@ namespace Google.XR.Cardboard
     [System.Serializable]
     public class XRSettings : ScriptableObject
     {
-        [TextArea(3, 21)]
-        [Tooltip("Resolution Settings")]
-        public string description = "Single Stereo Pass Support:\n" +
-        "- Requires OpenGLES 3.x Renderer (Vulkan is not supported)\n" +
-        "- Works with Unity's Universal Render Pipeline Shaders\n" +
-        "- Works with Unity's Built-in Render Pipeline Shaders\n" +
-        "- Universal Render Pipeline (URP)Shader Graph shaders are supported automatically.\n" +
-        "- For Built-in Render Pipeline, Shader Graph shader need to be coded with Multiview extension support\n\n" +
-        "Resolution Preset: Recommended value is Balanced. (Above, the fragment cost and fillrate is exponentially higher for dimminishing returns.)\n" +
-        "Available Presets:\n" +
-        "- Full - 100% Resolution\n" +
-        "- Quality - 66% Resolution\n" +
-        "- Balanced - 58% Resolution\n" +
-        "- Performance - 50% Resolution\n" +
-        "- Ultra Performance - 33% Resolution\n" +
-        "- Manual - Allows Custom Resolution Scale\n\n" +
-        "Sharpenning:\n" +
-        "- The optimal sharpenning value is defined for each preset. It can also be manually modified.";
-
+        /// <summary>
+        /// Shown above the settings in the Unity editor.
+        /// </summary>
+        public const string HelpText =
+            "Each eye is rendered smaller than the screen shows it, then enlarged and sharpened " +
+            "as it is corrected for the lenses. These settings are fixed when the app is built. " +
+            "Hover over a setting's name for what it does.\n\n" +
+            "Single Pass rendering needs the OpenGL ES 3 graphics API (not Vulkan). Universal " +
+            "Render Pipeline shaders, Shader Graph ones included, work with it as they are. " +
+            "Built-in Render Pipeline shaders work too, but a Shader Graph shader for it must " +
+            "be written to support multiview.\n\n" +
+            "Balanced (58%) is the recommended resolution. Above it the GPU cost rises steeply " +
+            "for little that can be seen.";
 
         public enum RenderingPreset
         {
@@ -36,7 +30,8 @@ namespace Google.XR.Cardboard
             MultiPass = 0
         }
 
-        [Tooltip("Rendering Method")]
+        [Tooltip("Single Pass draws both eyes together and is the faster of the two. It needs " +
+            "OpenGL ES 3, not Vulkan. Multi Pass draws one eye and then the other.")]
         public RenderingPreset renderingMode = RenderingPreset.SinglePass;
         [HideInInspector]
         public bool isSPI = false;
@@ -51,13 +46,18 @@ namespace Google.XR.Cardboard
             Manual = 0
         }
 
-        [Tooltip("Resolution Scale Preset")]
+        [Tooltip("How large each eye is rendered, as a share of the screen's size on each axis: " +
+            "Full 100%, Quality 66%, Balanced 58% (recommended), Performance 50%, Ultra " +
+            "Performance 33%, or Manual to give a figure. Choosing a preset also sets " +
+            "Sharpening Value to that preset's own figure. The size is rounded to the nearest " +
+            "multiple of 16 pixels.")]
         public ResolutionPreset resolutionPreset = ResolutionPreset.Balanced;
         [HideInInspector]
         public float resolutionScale = 58;
 
         [Range(10, 100)]
-        [Tooltip("Custom Resolution Scale.")]
+        [Tooltip("The size each eye is rendered at, as a percentage of the screen's size on " +
+            "each axis. The size is rounded to the nearest multiple of 16 pixels.")]
         [HideInInspector]
         public float customResolutionScale = 58;
 
@@ -66,7 +66,10 @@ namespace Google.XR.Cardboard
         public ResolutionPreset lastAppliedPreset = ResolutionPreset.Manual;
 
         [Range(0.0f, 1.0f)]
-        [Tooltip("Sharpening of the eye image as it is enlarged for the screen. 0 turns it off; 0.25 is the default.")]
+        [Tooltip("How strongly the picture is sharpened as it is enlarged for the screen. 0 " +
+            "turns sharpening off, which costs no GPU time; any strength above 0 costs about " +
+            "the same as any other. 0.25 is the default. Choosing a resolution preset sets " +
+            "this to that preset's own figure, so set it afterwards.")]
         public float sharpeningValue = 0.25f;
 
         [Tooltip("Keeps head movement smooth at the display's refresh rate when the app renders " +
@@ -121,7 +124,8 @@ public class XRSettingsEditor : Editor
         var so = new SerializedObject(settings);
         so.Update();
 
-        EditorGUILayout.PropertyField(so.FindProperty("description"));
+        EditorGUILayout.HelpBox(Google.XR.Cardboard.XRSettings.HelpText, MessageType.None);
+        EditorGUILayout.Space();
         EditorGUILayout.PropertyField(so.FindProperty("renderingMode"));
         EditorGUILayout.PropertyField(so.FindProperty("resolutionPreset"));
 
