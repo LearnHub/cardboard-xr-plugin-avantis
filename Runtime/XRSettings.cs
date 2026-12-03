@@ -77,7 +77,7 @@ namespace Google.XR.Cardboard
             "refresh. OpenGL ES 3 on Android only. Uses three sets of eye textures instead of " +
             "one. A device can override this with its CLASSVR_CARDBOARD_REPROJECTION system " +
             "setting (1 on, 0 off).")]
-        public bool reprojection = false;
+        public bool reprojection = true;
 
         [Tooltip("Tilting the head towards a shoulder turns the viewer, for someone who cannot " +
             "turn round where they sit. The plug-in adds the turn to the head pose, so no rig or " +

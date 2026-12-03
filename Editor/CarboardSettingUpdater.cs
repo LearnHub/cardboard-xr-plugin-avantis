@@ -27,7 +27,7 @@ namespace Google.XR.Cardboard.Editor
             if (!EditorBuildSettings.TryGetConfigObject("Google.XR.Cardboard.XRSettings", out XRSettings s) || s == null)
             {
                 // Safe defaults if not configured
-                WriteBakedClass(false, 0.5f, 0.24f, false, true);
+                WriteBakedClass(false, 0.5f, 0.24f, true, true);
                 return;
             }
 

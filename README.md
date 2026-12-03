@@ -58,7 +58,9 @@ plug-in redraws the last finished frame on every refresh, turned to where the he
 head movement stays smooth at the display's rate (72 Hz on a ClassVR headset) whatever rate the
 app manages.
 
-It is off by default and is chosen once, when the app starts:
+It is on by default from 1.36.7 and is chosen once, when the app starts. A project whose Cardboard
+settings were saved with an earlier version keeps the choice stored in them. It can be changed in
+two places:
 
 - **In the Unity project:** tick *Reprojection* in the Cardboard XR Plugin settings (Project
   Settings, XR Plug-in Management, Cardboard XR Plugin). The setting is baked into the build.
