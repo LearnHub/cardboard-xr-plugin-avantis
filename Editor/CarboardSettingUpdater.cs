@@ -27,14 +27,18 @@ namespace Google.XR.Cardboard.Editor
             if (!EditorBuildSettings.TryGetConfigObject("Google.XR.Cardboard.XRSettings", out XRSettings s) || s == null)
             {
                 // Safe defaults if not configured
-                WriteBakedClass(false, 0.5f, 0.24f, true, true);
+                WriteBakedClass(false, 0.5f, 1056, 0.24f, true, true);
                 return;
             }
 
-            WriteBakedClass(s.isSPI, s.resolutionScale, s.sharpeningValue, s.reprojection, s.tiltToSpin);
+            // A width of 0 leaves the size to the scale.
+            int targetEyeWidth = s.resolutionMode == XRSettings.ResolutionMode.TargetEyeWidth
+                ? s.targetEyeWidth
+                : 0;
+            WriteBakedClass(s.isSPI, s.resolutionScale, targetEyeWidth, s.sharpeningValue, s.reprojection, s.tiltToSpin);
         }
 
-        private static void WriteBakedClass(bool isSPI, float scale, float sharpen, bool reprojection, bool tiltToSpin)
+        private static void WriteBakedClass(bool isSPI, float scale, int targetEyeWidth, float sharpen, bool reprojection, bool tiltToSpin)
         {
             // Find the existing runtime file
             string[] guids = AssetDatabase.FindAssets("BakedXRSettings t:Script");
@@ -53,6 +57,7 @@ namespace Google.XR.Cardboard.Editor
     {{
         public const bool SPI = {(isSPI ? "true" : "false")};
         public const float EyeInternalScale = {(scale/100f).ToString(CultureInfo.InvariantCulture)}f;
+        public const int TargetEyeWidth = {targetEyeWidth.ToString(CultureInfo.InvariantCulture)};
         public const float SharpeningValue  = {sharpen.ToString(CultureInfo.InvariantCulture)}f;
         public const bool Reprojection = {(reprojection ? "true" : "false")};
         public const bool TiltToSpin = {(tiltToSpin ? "true" : "false")};

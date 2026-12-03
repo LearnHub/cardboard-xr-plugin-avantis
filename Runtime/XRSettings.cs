@@ -21,8 +21,11 @@ namespace Google.XR.Cardboard
             "Render Pipeline shaders, Shader Graph ones included, work with it as they are. " +
             "Built-in Render Pipeline shaders work too, but a Shader Graph shader for it must " +
             "be written to support multiview.\n\n" +
-            "Balanced (58%) is the recommended resolution. Above it the GPU cost rises steeply " +
-            "for little that can be seen.";
+            "Resolution can be set as a width in pixels for each eye, which gives the same " +
+            "picture and much the same GPU cost on every headset, or as a share of the " +
+            "screen, which gives a headset with a smaller screen a smaller picture. About " +
+            "1056 pixels wide, or the Balanced (58%) share of a 3664 x 1920 screen, is as much " +
+            "as an Adreno 615 draws comfortably.";
 
         public enum RenderingPreset
         {
@@ -45,6 +48,24 @@ namespace Google.XR.Cardboard
             UltraPerformance = 33,
             Manual = 0
         }
+
+        public enum ResolutionMode
+        {
+            TargetEyeWidth = 0,
+            ShareOfScreen = 1
+        }
+
+        [Tooltip("How the size each eye is rendered at is given. Target Eye Width is a width in " +
+            "pixels, the same on every headset. Share Of Screen is a percentage of the " +
+            "headset's own screen, so a smaller screen gets a smaller picture.")]
+        public ResolutionMode resolutionMode = ResolutionMode.TargetEyeWidth;
+
+        [Range(256, 2048)]
+        [Tooltip("The width in pixels each eye is rendered at. The height follows the shape of " +
+            "the headset's screen, and a screen narrower than this is rendered at its own " +
+            "size. The size is rounded to the nearest multiple of 16 pixels. Used when " +
+            "Resolution Mode is Target Eye Width.")]
+        public int targetEyeWidth = 1056;
 
         [Tooltip("How large each eye is rendered, as a share of the screen's size on each axis: " +
             "Full 100%, Quality 66%, Balanced 58% (recommended), Performance 50%, Ultra " +
@@ -127,11 +148,20 @@ public class XRSettingsEditor : Editor
         EditorGUILayout.HelpBox(Google.XR.Cardboard.XRSettings.HelpText, MessageType.None);
         EditorGUILayout.Space();
         EditorGUILayout.PropertyField(so.FindProperty("renderingMode"));
-        EditorGUILayout.PropertyField(so.FindProperty("resolutionPreset"));
+        EditorGUILayout.PropertyField(so.FindProperty("resolutionMode"));
 
-        if (settings.resolutionPreset == Google.XR.Cardboard.XRSettings.ResolutionPreset.Manual)
+        if (settings.resolutionMode == Google.XR.Cardboard.XRSettings.ResolutionMode.TargetEyeWidth)
         {
-            EditorGUILayout.PropertyField(so.FindProperty("customResolutionScale"));
+            EditorGUILayout.PropertyField(so.FindProperty("targetEyeWidth"));
+        }
+        else
+        {
+            EditorGUILayout.PropertyField(so.FindProperty("resolutionPreset"));
+
+            if (settings.resolutionPreset == Google.XR.Cardboard.XRSettings.ResolutionPreset.Manual)
+            {
+                EditorGUILayout.PropertyField(so.FindProperty("customResolutionScale"));
+            }
         }
 
         EditorGUILayout.PropertyField(so.FindProperty("sharpeningValue"));

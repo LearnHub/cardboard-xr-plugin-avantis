@@ -277,6 +277,9 @@ namespace Google.XR.Cardboard
         private static extern void CardboardUnity_setRenderParams(bool isSpi, float scale, float sharpening);
 
         [DllImport(ApiConstants.CardboardApi)]
+        private static extern void CardboardUnity_setTargetEyeWidth(int width);
+
+        [DllImport(ApiConstants.CardboardApi)]
         private static extern void CardboardUnity_setReprojection(bool enabled);
 #endif
 
@@ -302,6 +305,9 @@ namespace Google.XR.Cardboard
 
             // Use baked constants (these are exactly what you set in the UI at build time)
             CardboardUnity_setRenderParams(BakedXRSettings.SPI, BakedXRSettings.EyeInternalScale, BakedXRSettings.SharpeningValue);
+            // AVN: A width in pixels for each eye, which takes the scale's place when it is
+            // more than 0.
+            CardboardUnity_setTargetEyeWidth(BakedXRSettings.TargetEyeWidth);
             // AVN: Tilt-to-spin is on unless the project says otherwise. The app can still
             // switch it either way afterwards.
             if (BakedXRSettings.TiltToSpin)
@@ -313,7 +319,7 @@ namespace Google.XR.Cardboard
                 TiltToSpin.Disable();
             }
 
-            Debug.Log($"[Cardboard] Using XRSettings from build: Single-Pass-Instance={BakedXRSettings.SPI}, scale={BakedXRSettings.EyeInternalScale}, sharpen={BakedXRSettings.SharpeningValue}, reprojection={BakedXRSettings.Reprojection}, tiltToSpin={BakedXRSettings.TiltToSpin}");
+            Debug.Log($"[Cardboard] Using XRSettings from build: Single-Pass-Instance={BakedXRSettings.SPI}, scale={BakedXRSettings.EyeInternalScale}, targetEyeWidth={BakedXRSettings.TargetEyeWidth}, sharpen={BakedXRSettings.SharpeningValue}, reprojection={BakedXRSettings.Reprojection}, tiltToSpin={BakedXRSettings.TiltToSpin}");
 
 #endif
 
