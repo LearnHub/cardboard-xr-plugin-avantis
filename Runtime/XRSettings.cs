@@ -66,7 +66,7 @@ namespace Google.XR.Cardboard
         public ResolutionPreset lastAppliedPreset = ResolutionPreset.Manual;
 
         [Range(0.0f, 1.0f)]
-        [Tooltip("Post-process sharpening strength: 0.0 - 1.0")]
+        [Tooltip("Sharpening of the eye image as it is enlarged for the screen. 0 turns it off; 0.25 is the default.")]
         public float sharpeningValue = 0.25f;
 
         [Tooltip("Keeps head movement smooth at the display's refresh rate when the app renders " +
