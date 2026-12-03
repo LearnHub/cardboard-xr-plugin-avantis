@@ -24,6 +24,32 @@ repository is checked out elsewhere, add `-PunityPluginDir=<path to this reposit
 
 Then commit the updated AAR to this repo and bump the version in `package.json`.
 
+## Resolution and sharpening
+
+Unity renders each eye smaller than the screen shows it, and the plug-in enlarges the picture as
+it corrects for the lenses. Both are set in the Cardboard XR Plugin settings and baked into the
+build.
+
+- **Resolution scale.** The eye's size as a share of the screen's, on each axis: 58% in the
+  Balanced preset. The size is rounded to the nearest multiple of 16 pixels, so a CVR355128
+  (1832 x 1920 for each eye) renders 1056 x 1120.
+- **Sharpening.** How strongly the picture is sharpened as it is enlarged: 0 turns it off and
+  0.25 is the default. Each pixel is sharpened against its four neighbours, less where the
+  contrast is already high, so that text gains no bright or dark fringe. The picture is the same
+  with reprojection on or off.
+- **Cost of sharpening.** About 2 ms of GPU time for each refresh of a CVR355128 at any strength
+  above 0, and nothing at 0. With reprojection on, that is paid 72 times a second.
+
+To try a strength on a device without a new build, set `debug.avn.cardboard.sharpen` before
+starting the app. It replaces the build's setting until the device restarts or it is cleared:
+
+```bash
+adb shell setprop debug.avn.cardboard.sharpen 0.12
+adb shell "setprop debug.avn.cardboard.sharpen ''"
+```
+
+Anti-aliasing (MSAA) is not a plug-in setting: it comes from the project's render pipeline asset.
+
 ## Reprojection
 
 Without reprojection the display shows a new picture only when Unity finishes a frame, so an app
@@ -65,6 +91,10 @@ What to expect:
 The picture is drawn on a second surface laid over Unity's own while VR is running, by a thread in
 the native SDK; see `sdk/unity/android/reprojection.h` in the native SDK for how it works. If that
 surface cannot be set up, the plug-in presents through Unity as it does with reprojection off.
+
+While it runs, the native SDK logs a line every five seconds under the tag `CardboardSDK`: the
+refreshes drawn and how many were late, the new frames Unity delivered, and the GPU time of the
+reprojection's own draw.
 
 ### Head-locked layer (reticle)
 
