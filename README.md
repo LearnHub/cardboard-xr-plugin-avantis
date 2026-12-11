@@ -46,7 +46,7 @@ build.
   screen it had chosen: a CVR355128 at the Balanced preset is all but unchanged, and a CVR255
   renders about twice the pixels. Choose Share Of Screen to keep the old sizes.
 - **Sharpening.** How strongly the picture is sharpened as it is enlarged: 0 turns it off and
-  0.25 is the default. Each pixel is sharpened against its four neighbours, less where the
+  0.15 is the default. Each pixel is sharpened against its four neighbours, less where the
   contrast is already high, so that text gains no bright or dark fringe. The picture is the same
   with reprojection on or off.
 - **Cost of sharpening.** About 2 ms of GPU time for each refresh of a CVR355128 at any strength

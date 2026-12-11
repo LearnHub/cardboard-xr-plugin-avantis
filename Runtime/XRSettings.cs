@@ -89,9 +89,9 @@ namespace Google.XR.Cardboard
         [Range(0.0f, 1.0f)]
         [Tooltip("How strongly the picture is sharpened as it is enlarged for the screen. 0 " +
             "turns sharpening off, which costs no GPU time; any strength above 0 costs about " +
-            "the same as any other. 0.25 is the default. Choosing a resolution preset sets " +
+            "the same as any other. 0.15 is the default. Choosing a resolution preset sets " +
             "this to that preset's own figure, so set it afterwards.")]
-        public float sharpeningValue = 0.25f;
+        public float sharpeningValue = 0.15f;
 
         [Tooltip("Keeps head movement smooth at the display's refresh rate when the app renders " +
             "more slowly, by redrawing the last frame for the head's newest position on every " +
@@ -123,10 +123,10 @@ namespace Google.XR.Cardboard
                 switch (resolutionPreset)
                 {
                     case ResolutionPreset.Full: sharpeningValue = 0.00f; break;
-                    case ResolutionPreset.Quality: sharpeningValue = 0.20f; break;
-                    case ResolutionPreset.Balanced: sharpeningValue = 0.25f; break;
-                    case ResolutionPreset.Performance: sharpeningValue = 0.30f; break;
-                    case ResolutionPreset.UltraPerformance: sharpeningValue = 0.35f; break;
+                    case ResolutionPreset.Quality: sharpeningValue = 0.10f; break;
+                    case ResolutionPreset.Balanced: sharpeningValue = 0.15f; break;
+                    case ResolutionPreset.Performance: sharpeningValue = 0.20f; break;
+                    case ResolutionPreset.UltraPerformance: sharpeningValue = 0.25f; break;
                     case ResolutionPreset.Manual:break;
                 }
 

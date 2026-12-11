@@ -6,7 +6,7 @@ namespace Google.XR.Cardboard.Internal
         public const bool SPI = true;
         public const float EyeInternalScale = 0.58f;
         public const int TargetEyeWidth = 1056;
-        public const float SharpeningValue  = 0.25f;
+        public const float SharpeningValue  = 0.15f;
         public const bool Reprojection = true;
         public const bool TiltToSpin = true;
     }
